@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>GoLe · 打一通就懂</title>
+<meta name="theme-color" content="#f5f7f9">
+<meta name="description" content="GoLe — 用 Go 号码打电话、视频、聊天。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230aa06e'/%3E%3Ctext x='32' y='43' font-size='30' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div class="device" id="device">
+  <section class="scr" id="s-welcome">
+    <div class="pad center-col">
+      <div class="logo rise" style="--d:0s">Go<span>Le</span></div>
+      <h1 class="lead rise" style="--d:.08s">欢迎使用 GoLe <em>喵～</em></h1>
+      <p class="muted rise" style="--d:.16s">一个 Go 号码，打给想说话的人。</p>
+    </div>
+    <div class="acts">
+      <button class="btn primary" data-go="s-bind-intro">注册</button>
+      <button class="btn ghost" data-go="s-login">登录</button>
+    </div>
+  </section>
+  <section class="scr" id="s-bind-intro">
+    <div class="pad center-col">
+      <div class="glyph rise" style="--d:0s">＠</div>
+      <h1 class="lead rise" style="--d:.08s">使用 GoLe 前<br>您还需要绑定账号哦<em>喵～</em></h1>
+      <p class="muted rise" style="--d:.16s">绑定之后号码属于你，随时能打。</p>
+    </div>
+    <div class="acts">
+      <button class="btn primary" data-go="s-email" data-flow="bind">开始绑定</button>
+      <button class="btn ghost" data-go="s-bind-decline">暂不绑定</button>
+    </div>
+  </section>
+  <section class="scr" id="s-bind-decline">
+    <div class="pad center-col">
+      <div class="glyph rise" style="--d:0s">？</div>
+      <h1 class="lead rise" style="--d:.08s">真的不先绑定吗<em>喵？</em></h1>
+      <p class="muted rise" style="--d:.16s">您绑定后可以永久通话哦喵～</p>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" data-act="guest">不了谢谢</button>
+      <button class="btn primary" data-go="s-email" data-flow="bind">去绑定</button>
+    </div>
+  </section>
+  <section class="scr" id="s-guest-limit">
+    <div class="pad center-col">
+      <div class="glyph warn rise" style="--d:0s">3</div>
+      <h1 class="lead rise" style="--d:.08s">因为您没有注册登录账号<br>只能通话 <em>3</em> 次。</h1>
+      <div class="guest-card rise" style="--d:.16s">
+        <span class="lbl2">你的临时 Go 号码</span>
+        <b class="mono" id="guest-go">go---------</b>
+        <span class="muted xs">这个号码只在当前设备有效，丢掉就找不回来了喵</span>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn primary" data-act="enter-guest">进入 GoLe</button>
+      <button class="btn ghost" data-go="s-email" data-flow="bind">还是去绑定</button>
+    </div>
+  </section>
+  <section class="scr" id="s-email">
+    <div class="pad">
+      <div class="topbar">
+        <span class="tb-t" id="email-title">绑定邮箱</span>
+        <button class="link" data-act="cancel-email">取消</button>
+      </div>
+      <h2 class="q rise" style="--d:0s" id="email-q">好的，填写您的邮箱哦喵~</h2>
+      <p class="muted rise" style="--d:.08s" id="email-sub">验证码会发到这个邮箱，填常用的那个。</p>
+      <label class="field rise" style="--d:.16s">
+        <span class="lbl2">邮箱</span>
+        <input id="in-email" class="input" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="96">
+      </label>
+      <p class="err" id="email-err"></p>
+    </div>
+    <div class="acts one">
+      <button class="btn primary" data-act="email-next">发送验证码</button>
+    </div>
+  </section>
+  <section class="scr" id="s-captcha">
+    <div class="pad">
+      <div class="topbar">
+        <span class="tb-t">真人验证</span>
+        <button class="link" data-act="cancel-captcha">取消</button>
+      </div>
+      <h2 class="q rise" style="--d:0s" id="cap-q">我们需要验证您是不是真人哦喵</h2>
+      <p class="muted rise" style="--d:.08s">按住下面的滑条，拖到最右边就好。</p>
+      <div class="cap rise" style="--d:.16s">
+        <div class="cap-track" id="cap-track">
+          <div class="cap-fill" id="cap-fill"></div>
+          <span class="cap-tip" id="cap-tip">按住滑块 · 拖到最右</span>
+          <div class="cap-knob" id="cap-knob" role="slider" aria-label="拖动滑块完成验证" tabindex="0">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="err" id="cap-err"></p>
+    </div>
+    <div class="acts one">
+      <button class="btn primary" data-act="captcha-verify" id="btn-cap">验证</button>
+    </div>
+  </section>
+  <section class="scr" id="s-code">
+    <div class="pad">
+      <div class="topbar">
+        <span class="tb-t">填写验证码</span>
+        <button class="link" data-act="cancel-code">取消</button>
+      </div>
+      <div class="ok-badge rise" style="--d:0s" id="code-badge">✓</div>
+      <h2 class="q rise" style="--d:.08s" id="code-q">验证成功啦，验证码已发送喵，记得查收~</h2>
+      <p class="muted rise" style="--d:.16s" id="code-sub">请填写验证码喵～</p>
+      <label class="field rise" style="--d:.24s">
+        <span class="lbl2">6 位数字</span>
+        <input id="in-code" class="input code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······">
+      </label>
+      <p class="err" id="code-err"></p>
+      <p class="hint" id="code-dev"></p>
+    </div>
+    <div class="acts two">
+      <button class="btn ghost" data-act="resend" id="btn-resend">重新发送</button>
+      <button class="btn primary" data-act="code-next">进入</button>
+    </div>
+  </section>
+  <section class="scr" id="s-hello">
+    <div class="pad center-col">
+      <div class="logo sm rise" style="--d:0s">Go<span>Le</span></div>
+      <h1 class="lead rise" style="--d:.08s">欢迎来到 GoLe <em>喵</em></h1>
+      <p class="muted rise" style="--d:.16s" id="hello-sub">点一下下面那个按钮，就可以开始啦。</p>
+      <div class="hello-hint hide" id="hello-hint">请填写一些信息哦</div>
+    </div>
+    <div class="acts one">
+      <button class="btn brandbtn" data-act="hello-next" id="btn-hello">GoLe</button>
+    </div>
+  </section>
+  <section class="scr" id="s-profile">
+    <div class="pad">
+      <div class="topbar">
+        <span class="tb-t">完善资料</span>
+      </div>
+      <h2 class="q rise" style="--d:0s">再补两笔就齐了喵</h2>
+      <div class="field rise" style="--d:.08s">
+        <span class="lbl2">Go 号码（不可更改）</span>
+        <div class="go-lock"><b class="mono" id="pf-go">go-------</b><span class="chip">永久</span></div>
+      </div>
+      <label class="field rise" style="--d:.16s">
+        <span class="lbl2">密码（8 位以上）</span>
+        <input id="pf-pwd" class="input" type="password" autocomplete="new-password" maxlength="64" placeholder="至少 8 位">
+        <div class="meter"><i id="pf-bar"></i></div>
+        <span class="muted xs" id="pf-strength">还没开始输入喵</span>
+      </label>
+      <label class="field rise" style="--d:.24s">
+        <span class="lbl2">昵称（最多 8 个字）</span>
+        <input id="pf-nick" class="input" maxlength="8" placeholder="别人会看到这个名字" autocomplete="nickname">
+      </label>
+      <div class="field rise" style="--d:.32s">
+        <span class="lbl2">性别</span>
+        <div class="seg" id="pf-gender">
+          <button class="seg-b on" data-g="隐私">隐私</button>
+          <button class="seg-b" data-g="男">男</button>
+          <button class="seg-b" data-g="女">女</button>
+        </div>
+      </div>
+      <p class="err" id="pf-err"></p>
+    </div>
+    <div class="acts one">
+      <button class="btn primary" data-act="profile-done">完成注册</button>
+    </div>
+  </section>
+  <section class="scr" id="s-login">
+    <div class="pad">
+      <div class="topbar">
+        <span class="tb-t">登录</span>
+        <button class="link" data-act="cancel-login">取消登录</button>
+      </div>
+      <h2 class="q rise" style="--d:0s">请输入 Go 号码和密码</h2>
+      <label class="field rise" style="--d:.1s">
+        <span class="lbl2">Go 号码</span>
+        <div class="go-input">
+          <span class="go-pre">go</span>
+          <input id="in-go" class="input" inputmode="numeric" maxlength="9" placeholder="1234567" autocomplete="username">
+        </div>
+      </label>
+      <label class="field rise" style="--d:.2s">
+        <span class="lbl2">密码</span>
+        <input id="in-pwd" class="input" type="password" autocomplete="current-password" maxlength="64" placeholder="8 位以上">
+      </label>
+      <p class="err" id="login-err"></p>
+      <button class="link center rise" style="--d:.3s" data-go="s-email" data-flow="reset">忘记密码？</button>
+    </div>
+    <div class="acts one">
+      <button class="btn primary" data-act="do-login">登录</button>
+    </div>
+  </section>
+  <section class="scr" id="s-reset">
+    <div class="pad">
+      <div class="topbar">
+        <span class="tb-t">重设密码</span>
+      </div>
+      <h2 class="q rise" style="--d:0s">好的，请输入新的密码喵~</h2>
+      <label class="field rise" style="--d:.1s">
+        <span class="lbl2">新密码</span>
+        <input id="rs-pwd" class="input" type="password" autocomplete="new-password" maxlength="64" placeholder="至少 8 位">
+        <div class="meter"><i id="rs-bar"></i></div>
+        <span class="muted xs" id="rs-strength">还没开始输入喵</span>
+      </label>
+      <label class="field rise" style="--d:.18s">
+        <span class="lbl2">再输一次</span>
+        <input id="rs-pwd2" class="input" type="password" autocomplete="new-password" maxlength="64" placeholder="两次要一样喵">
+      </label>
+      <p class="err" id="rs-err"></p>
+    </div>
+    <div class="acts one">
+      <button class="btn primary" data-act="reset-done">确定</button>
+    </div>
+  </section>
+  <section class="scr app" id="s-main">
+    <header class="app-head">
+      <button class="me" data-act="go-me">
+        <span class="avatar" id="me-av">?</span>
+        <span class="me-txt"><b id="me-nick">—</b><em class="mono" id="me-go">go-------</em></span>
+      </button>
+      <div class="head-r">
+        <span class="dot" id="net-dot"></span>
+        <span id="net-txt">连接中</span>
+      </div>
+    </header>
+    <div class="app-body">
+      <div class="pane on" id="pane-dial">
+        <div class="dial-top">
+          <div class="dial-num"><span class="go-pre">go</span><b id="dial-num">输入号码</b><i class="caret" id="dial-caret"></i></div>
+          <p class="dial-hint" id="dial-hint">输入对方的 Go 号码</p>
+        </div>
+        <div class="keypad" id="keypad">
+          <button class="key" data-k="1">1<i>.</i></button>
+          <button class="key" data-k="2">2<i>abc</i></button>
+          <button class="key" data-k="3">3<i>def</i></button>
+          <button class="key" data-k="4">4<i>ghi</i></button>
+          <button class="key" data-k="5">5<i>jkl</i></button>
+          <button class="key" data-k="6">6<i>mno</i></button>
+          <button class="key" data-k="7">7<i>pqrs</i></button>
+          <button class="key" data-k="8">8<i>tuv</i></button>
+          <button class="key" data-k="9">9<i>wxyz</i></button>
+          <button class="key ghostk" data-k="paste"><span class="xs">粘贴</span></button>
+          <button class="key" data-k="0">0<i>+</i></button>
+          <button class="key ghostk" data-k="del">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9L3 12l6-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="dial-call">
+          <button class="cbtn audio" data-act="call-audio" title="语音通话">
+            <svg viewBox="0 0 24 24" width="25" height="25"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C11.4 19 5 12.6 4.8 5.3 4.7 4.3 5.5 3.5 6.5 3.5Z" fill="currentColor"/></svg>
+            <span>语音</span>
+          </button>
+          <button class="cbtn video" data-act="call-video" title="视频通话">
+            <svg viewBox="0 0 24 24" width="25" height="25"><path d="M4 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Zm12 3.5 4-2.5v8l-4-2.5v-3Z" fill="currentColor"/></svg>
+            <span>视频</span>
+          </button>
+        </div>
+      </div>
+      <div class="pane" id="pane-recents">
+        <div class="pane-h"><b>最近通话</b><button class="link" data-act="clear-recents">清空</button></div>
+        <div class="list" id="recents-list"></div>
+      </div>
+      <div class="pane" id="pane-chats">
+        <div class="pane-h"><b>消息</b><button class="link" data-act="tab-dial">去找人聊</button></div>
+        <div class="list" id="chats-list"></div>
+      </div>
+      <div class="pane" id="pane-me">
+        <div class="card me-card">
+          <span class="avatar lg" id="me-av2">?</span>
+          <div class="me-card-txt">
+            <b id="me-nick2">—</b>
+            <span class="mono xs" id="me-go2">go-------</span>
+            <span class="muted xs" id="me-email">—</span>
+          </div>
+          <button class="btn tiny ghost" data-act="edit-nick">改昵称</button>
+        </div>
+        <div class="card" id="guest-card" hidden>
+          <div class="row-line"><span>游客剩余次数</span><b id="me-left">3 / 3</b></div>
+          <p class="muted xs">游客号码只在这台设备有效，绑定后永久保留喵。</p>
+          <button class="btn primary sm" data-go="s-email" data-flow="bind">去绑定账号</button>
+        </div>
+        <div class="card">
+          <button class="rowbtn" data-act="change-pwd"><span>修改密码</span><em>›</em></button>
+          <button class="rowbtn" data-act="show-gender"><span>性别</span><em id="me-gender">隐私</em></button>
+          <button class="rowbtn" data-act="about"><span>关于 GoLe</span><em>1.2.0</em></button>
+        </div>
+        <div class="card">
+          <button class="rowbtn danger" data-act="logout"><span>退出登录</span><em>›</em></button>
+        </div>
+        <p class="muted xs center foot-note">通话点对点直连 · 声音不经过我们的服务器</p>
+      </div>
+    </div>
+    <nav class="tabbar" id="tabbar">
+      <button class="tab on" data-tab="dial">
+        <svg viewBox="0 0 24 24" width="21" height="21"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C11.4 19 5 12.6 4.8 5.3 4.7 4.3 5.5 3.5 6.5 3.5Z" fill="currentColor"/></svg>
+        <span>拨号</span>
+      </button>
+      <button class="tab" data-tab="recents">
+        <svg viewBox="0 0 24 24" width="21" height="21"><path d="M12 4a8 8 0 1 1-7.4 5M12 8v4.5l3 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>记录</span>
+      </button>
+      <button class="tab" data-tab="chats">
+        <svg viewBox="0 0 24 24" width="21" height="21"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>消息</span>
+      </button>
+      <button class="tab" data-tab="me">
+        <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.6-3.6 3.5-5.5 7-5.5s6.4 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+  </section>
+  <section class="scr call" id="s-call">
+    <video class="call-remote" id="v-remote" autoplay playsinline></video>
+    <div class="call-shade"></div>
+    <div class="call-top">
+      <span class="avatar xl" id="c-av">?</span>
+      <b class="call-name" id="c-name">—</b>
+      <span class="call-go mono" id="c-go">—</span>
+      <div class="call-status" id="c-status">正在呼叫…</div>
+      <div class="call-meta"><span id="c-timer">00:00</span><span class="sep">·</span><span id="c-lat">延时 —</span></div>
+    </div>
+    <video class="pip hide" id="v-local" autoplay playsinline muted></video>
+    <div class="call-msgs hide" id="call-msgs"></div>
+    <div class="call-bar">
+      <button class="cbtn2" data-act="t-mic" id="b-mic">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>静音</span>
+      </button>
+      <button class="cbtn2" data-act="t-cam" id="b-cam">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3.5l5 3.5V7l-5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span>摄像头</span>
+      </button>
+      <button class="cbtn2" data-act="t-chat" id="b-chat">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span>聊天</span>
+      </button>
+      <button class="cbtn2 hang" data-act="hangup">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3.5 14.5c4.7-3.3 12.3-3.3 17 0v2.6c0 .8-.9 1.3-1.6 1l-3-1.3a1 1 0 0 1-.6-.9v-2a12 12 0 0 0-6.6 0v2a1 1 0 0 1-.6.9l-3 1.3c-.7.3-1.6-.2-1.6-1v-2.6Z" fill="currentColor"/></svg>
+        <span>挂断</span>
+      </button>
+    </div>
+  </section>
+  <section class="scr ring" id="s-incoming">
+    <div class="ring-wrap">
+      <div class="ring-av"><span class="avatar xl" id="r-av">?</span><i class="ping"></i><i class="ping d2"></i></div>
+      <b class="ring-name" id="r-name">—</b>
+      <span class="mono" id="r-go">—</span>
+      <p class="ring-sub" id="r-sub">邀请你语音通话喵～</p>
+    </div>
+    <div class="ring-acts">
+      <button class="rbtn no" data-act="ring-reject">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M3.5 14.5c4.7-3.3 12.3-3.3 17 0v2.6c0 .8-.9 1.3-1.6 1l-3-1.3a1 1 0 0 1-.6-.9v-2a12 12 0 0 0-6.6 0v2a1 1 0 0 1-.6.9l-3 1.3c-.7.3-1.6-.2-1.6-1v-2.6Z" fill="currentColor"/></svg>
+        <span>拒绝</span>
+      </button>
+      <button class="rbtn yes" data-act="ring-accept">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M3.5 14.5c4.7-3.3 12.3-3.3 17 0v2.6c0 .8-.9 1.3-1.6 1l-3-1.3a1 1 0 0 1-.6-.9v-2a12 12 0 0 0-6.6 0v2a1 1 0 0 1-.6.9l-3 1.3c-.7.3-1.6-.2-1.6-1v-2.6Z" fill="currentColor"/></svg>
+        <span>接听</span>
+      </button>
+    </div>
+  </section>
+  <section class="scr" id="s-loading">
+    <div class="pad center-col">
+      <div class="spin"></div>
+      <p class="muted" id="load-txt">正在准备喵…</p>
+    </div>
+  </section>
+  <div class="sheet" id="chat-sheet" hidden>
+    <div class="sheet-mask" data-act="chat-close"></div>
+    <div class="sheet-body">
+      <div class="sheet-h">
+        <b id="chat-title">聊天</b>
+        <button class="link" data-act="chat-close">收起</button>
+      </div>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="chat-in">
+        <input id="chat-input" class="input" maxlength="300" placeholder="说点什么喵…" autocomplete="off">
+        <button class="btn primary sm" data-act="chat-send">发送</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-mask" data-act="modal-close"></div>
+    <div class="modal-body">
+      <h3 id="modal-title">提示</h3>
+      <p id="modal-text" class="muted"></p>
+      <div class="modal-acts" id="modal-acts"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="./vendor/peerjs.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
