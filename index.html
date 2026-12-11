@@ -11,6 +11,20 @@
 <link rel="stylesheet" href="./app.css">
 </head>
 <body>
+<div class="shell">
+  <aside class="desk-side">
+    <div class="ds-logo">Go<span>Le</span></div>
+    <p class="ds-lead">一个 Go 号码，<br>打给想说话的人。</p>
+    <ul class="ds-list">
+      <li><i class="ds-dot"></i><span><b>点对点直连</b>声音和画面不经过服务器</span></li>
+      <li><i class="ds-dot"></i><span><b>不用密码 · 没有房间</b>知道号码就能拨</span></li>
+      <li><i class="ds-dot"></i><span><b>手机、电脑、网页</b>同一套号码通用</span></li>
+    </ul>
+    <div class="ds-actions">
+      <a class="btn ghost sm" href="https://raw.githubusercontent.com/K-dji/gole/main/dist/GoLe-1.2.0-debug.apk" target="_blank" rel="noopener">下载安卓版</a>
+      <span class="ds-tip">Windows 版见安装包 · 手机扫码直接用</span>
+    </div>
+  </aside>
 <div class="device" id="device">
   <section class="scr" id="s-welcome">
     <div class="pad center-col">
@@ -389,6 +403,7 @@
     </div>
   </div>
   <div class="toast" id="toast"></div>
+</div>
 </div>
 <script src="./vendor/peerjs.min.js"></script>
 <script src="./app.js"></script>
