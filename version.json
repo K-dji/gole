@@ -1,5 +1,7 @@
 {
-  "version": "1.4.1",
-  "apk": "https://raw.githubusercontent.com/K-dji/gole/main/dist/GoLe-1.4.1-debug.apk",
+  "version": "1.4.2",
+  "apk": "https://github.com/K-dji/gole/releases/download/v1.4.2/GoLe-1.4.2-debug.apk",
+  "exe": "https://github.com/K-dji/gole/releases/download/v1.4.2/Gole-Setup-1.4.2-x64.exe",
+  "portable": "https://github.com/K-dji/gole/releases/download/v1.4.2/Gole-Portable-1.4.2-x64.exe",
   "url": "https://k-gole.pages.dev/"
 }
