@@ -300,7 +300,7 @@
         <div class="card">
           <button class="rowbtn" data-act="change-pwd"><span>修改密码</span><em>›</em></button>
           <button class="rowbtn" data-act="show-gender"><span>性别</span><em id="me-gender">隐私</em></button>
-          <button class="rowbtn" data-act="about"><span>关于 GoLe</span><em>1.4.0</em></button>
+          <button class="rowbtn" data-act="about"><span>关于 GoLe</span><em>1.4.1</em></button>
         </div>
         <div class="card">
           <button class="rowbtn danger" data-act="logout"><span>退出登录</span><em>›</em></button>
@@ -409,8 +409,17 @@
         <button class="link" data-act="music-close">收起</button>
       </div>
       <div class="music-body">
+        <div class="music-srcs">
+          <button class="music-src on" data-src="ia" data-act="music-src">免版权曲库</button>
+          <button class="music-src" data-src="met" data-act="music-src">网易云（Meting）</button>
+        </div>
+        <div class="music-search">
+          <input id="music-kw" class="input" placeholder="搜歌名或歌手" autocomplete="off">
+          <button class="btn primary sm" data-act="music-search">搜</button>
+        </div>
+        <div class="music-list" id="music-results"></div>
         <label class="field">
-          <span class="lbl2">歌曲直链（mp3 / m4a，或 Meting 返回的 url）</span>
+          <span class="lbl2">或者贴音频直链（mp3 / m4a）</span>
           <input id="music-url" class="input" placeholder="https://example.com/song.mp3" autocomplete="off">
         </label>
         <div class="music-row">
@@ -420,7 +429,7 @@
         <div class="music-bar"><i id="music-progress"></i></div>
         <p class="muted xs" id="music-tip">谁点播放，对方也会跟着播；拖动进度两边一起走喵。</p>
       </div>
-      <audio id="music-audio" preload="none" crossorigin="anonymous"></audio>
+      <audio id="music-audio" preload="none"></audio>
     </div>
   </div>
   <div class="modal" id="modal" hidden>
