@@ -12,6 +12,100 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
+<div class="landing" id="landing">
+  <header class="lp-top">
+    <div class="lp-brand">Go<span>Le</span></div>
+    <div class="lp-top-acts">
+      <button class="lp-btn ghost" data-enter="login">登录</button>
+      <button class="lp-btn primary" data-enter="register">免费注册</button>
+    </div>
+  </header>
+  <section class="lp-hero">
+    <div class="lp-hero-txt">
+      <h1>一个 Go 号码，<br>打给想说话的人。</h1>
+      <p>不用加好友、不用建房间、不用记密码。<br>知道对方的 Go 号码，就能打过去。</p>
+      <div class="lp-acts">
+        <button class="lp-btn primary lg" data-enter="register">注册一个号码</button>
+        <button class="lp-btn ghost lg" data-enter="login">我有号码，登录</button>
+      </div>
+      <p class="lp-meta">当前版本 <b id="lp-ver">1.4.2</b> · 手机 / Windows / 网页同一套号码</p>
+    </div>
+    <div class="lp-hero-art" aria-hidden="true">
+      <div class="lp-ring"></div>
+      <div class="lp-avatar">Gö</div>
+      <div class="lp-call-chip">语音通话中 · 00:12</div>
+    </div>
+  </section>
+  <section class="lp-sec">
+    <h2>它到底怎么工作</h2>
+    <div class="lp-grid three">
+      <div class="lp-card">
+        <div class="lp-num">01</div>
+        <h3>注册，拿到号码</h3>
+        <p>邮箱收一个验证码，设置密码和昵称，系统分你一个 <code>go</code> + 7 位的号码，之后不会再变。</p>
+      </div>
+      <div class="lp-card">
+        <div class="lp-num">02</div>
+        <h3>输入号码，直接拨</h3>
+        <p>没有好友列表、没有房间号、没有通话密码。输入对方的号码按绿色键，对方那边就会响。</p>
+      </div>
+      <div class="lp-card">
+        <div class="lp-num">03</div>
+        <h3>点对点接通</h3>
+        <p>服务器只帮忙交换一次连接信息，之后声音和画面在两个人之间直连，不经过我们的机器。</p>
+      </div>
+    </div>
+  </section>
+  <section class="lp-sec">
+    <h2>能做什么</h2>
+    <div class="lp-grid">
+      <div class="lp-card"><h3>语音 / 视频通话</h3><p>点对点直连，DTLS-SRTP 加密。随时开关摄像头和麦克风。</p></div>
+      <div class="lp-card"><h3>屏幕共享</h3><p>通话中一键共享整个屏幕或某个窗口，用来讲题、看文档最省事。</p></div>
+      <div class="lp-card"><h3>一起听</h3><p>通话里放一首歌，对方同步听到同一段；暂停、拖动进度两边一起走。</p></div>
+      <div class="lp-card"><h3>简易聊天</h3><p>通话中或之后都能发消息，未读有小红点，不在会话里会弹提示。</p></div>
+      <div class="lp-card"><h3>通话记录</h3><p>呼出、来电、已接通、未接通都留档，点一条就能回拨。</p></div>
+      <div class="lp-card"><h3>三端同号</h3><p>手机、Windows、网页用同一个 Go 号码，换设备不用迁移数据。</p></div>
+    </div>
+  </section>
+  <section class="lp-sec lp-download" id="lp-download">
+    <h2>下载</h2>
+    <p class="lp-sub">网页版打开就能用；想要后台响铃、更稳的通话，装客户端。</p>
+    <div class="lp-grid three">
+      <div class="lp-card dl">
+        <h3>Android</h3>
+        <p class="lp-file" id="lp-apk-name">GoLe-1.4.2-debug.apk · 4.4MB</p>
+        <p class="lp-note">debug 签名，可直接安装；系统可能提示「未知来源」，允许即可。</p>
+        <a class="lp-btn primary" id="lp-apk" href="https://github.com/K-dji/gole/releases/latest" target="_blank" rel="noopener">下载 APK</a>
+      </div>
+      <div class="lp-card dl">
+        <h3>Windows 安装版</h3>
+        <p class="lp-file" id="lp-exe-name">Gole-Setup-1.4.2-x64.exe · 76MB</p>
+        <p class="lp-note">Win10/11 64 位。会创建开始菜单和桌面快捷方式，可卸载。</p>
+        <a class="lp-btn primary" id="lp-exe" href="https://github.com/K-dji/gole/releases/latest" target="_blank" rel="noopener">下载 EXE</a>
+      </div>
+      <div class="lp-card dl">
+        <h3>Windows 免安装</h3>
+        <p class="lp-file" id="lp-portable-name">Gole-Portable-1.4.2-x64.exe · 76MB</p>
+        <p class="lp-note">单文件，双击即用，不写注册表。适合放 U 盘。</p>
+        <a class="lp-btn ghost" id="lp-portable" href="https://github.com/K-dji/gole/releases/latest" target="_blank" rel="noopener">下载免安装</a>
+      </div>
+    </div>
+    <p class="lp-tip">全部版本都在 <a href="https://github.com/K-dji/gole/releases" target="_blank" rel="noopener">Releases</a> 页；网页版无需安装。</p>
+  </section>
+  <section class="lp-sec">
+    <h2>常见问题</h2>
+    <div class="lp-faq">
+      <details><summary>要不要加好友？</summary><p>不要。号码就是地址，谁都能拨给你，接不接由你按。</p></details>
+      <details><summary>服务器能听到我的通话吗？</summary><p>不能。声音画面是两端直接连的（WebRTC，DTLS-SRTP 加密），服务器只帮忙牵线一次。代价是两个人都处在很严格的网络（部分公司网）时可能连不上——因为缺少中继服务器。</p></details>
+      <details><summary>为什么网页版关掉浏览器就要重新登录？</summary><p>这是故意的：网页版把登录态放在 sessionStorage 里，关掉标签就清空，公共电脑上更安全。客户端会记住登录。</p></details>
+      <details><summary>号码能改吗？</summary><p>不能。Go 号码是账号的唯一标识，注册时分配。昵称、性别、密码可以改。</p></details>
+    </div>
+  </section>
+  <footer class="lp-foot">
+    <span>GoLe · 点对点通话</span>
+    <span>Cloudflare Pages + WebRTC · 不做录制、不做转发</span>
+  </footer>
+</div>
 <div class="shell">
   <aside class="desk-side">
     <div class="ds-logo">Go<span>Le</span></div>
@@ -300,7 +394,7 @@
         <div class="card">
           <button class="rowbtn" data-act="change-pwd"><span>修改密码</span><em>›</em></button>
           <button class="rowbtn" data-act="show-gender"><span>性别</span><em id="me-gender">隐私</em></button>
-          <button class="rowbtn" data-act="about"><span>关于 GoLe</span><em>1.4.1</em></button>
+          <button class="rowbtn" data-act="about"><span>关于 GoLe</span><em>1.4.2</em></button>
         </div>
         <div class="card">
           <button class="rowbtn danger" data-act="logout"><span>退出登录</span><em>›</em></button>
